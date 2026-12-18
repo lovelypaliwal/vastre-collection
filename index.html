@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vastré Collection — Elegant Women's Fashion</title>
+<link rel="icon" href="/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0908; --ink-soft:#1c1a17;
+    --gold:#c9a24b; --gold-light:#e8cf8a; --gold-deep:#9c7a25;
+    --blush:#f0c9d4; --blush-deep:#e2a2b6;
+    --cream:#faf6ef; --cream-dim:#f1e9db; --line:#e7dcc4;
+    --success:#3f7d54; --danger:#b3413a;
+    --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Poppins',sans-serif; background:var(--cream); color:var(--ink); -webkit-font-smoothing:antialiased;}
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+  h1,h2,h3,.serif{font-family:'Playfair Display',serif;}
+  .gold-text{background:linear-gradient(180deg,var(--gold-light),var(--gold) 45%,var(--gold-deep)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 20px;}
+
+  .utility-bar{background:var(--ink); color:var(--cream-dim); font-size:12px; letter-spacing:.04em;}
+  .utility-bar .wrap{display:flex; justify-content:space-between; align-items:center; height:34px;}
+  .utility-bar span{opacity:.85;}
+
+  header.site-header{position:sticky; top:0; z-index:60; background:var(--ink); border-bottom:1px solid #2a2620;}
+  .header-row{display:flex; align-items:center; gap:22px; height:78px;}
+  .brand{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+  .brand img{height:56px; width:auto; border-radius:6px;}
+  .brand-text{line-height:1.05;}
+  .brand-text .name{font-family:'Playfair Display',serif; font-size:22px; font-weight:700; letter-spacing:.02em;}
+  .brand-text .tag{font-size:9.5px; letter-spacing:.22em; color:var(--gold-light); text-transform:uppercase;}
+  .search-form{flex:1; display:flex; align-items:center; background:var(--cream); border-radius:8px; overflow:hidden; height:42px;}
+  .search-form input{flex:1; border:none; outline:none; padding:0 16px; font-family:'Poppins',sans-serif; font-size:14px; background:transparent;}
+  .search-form button{background:var(--gold); color:var(--ink); height:100%; padding:0 18px; display:flex; align-items:center; justify-content:center;}
+  .header-actions{display:flex; align-items:center; gap:22px; flex-shrink:0;}
+  .header-actions .action{display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--cream-dim); font-size:10.5px; letter-spacing:.03em; position:relative; background:none;}
+  .header-actions svg{width:21px; height:21px; stroke:var(--cream-dim); fill:none; stroke-width:1.6;}
+  .cart-count{position:absolute; top:-6px; right:-10px; background:var(--blush); color:var(--ink); font-size:10px; font-weight:700; border-radius:50%; width:17px; height:17px; display:flex; align-items:center; justify-content:center;}
+  .cat-nav{background:var(--ink-soft);}
+  .cat-nav .wrap{display:flex; gap:28px; overflow-x:auto; height:44px; align-items:center;}
+  .cat-nav a{font-size:13px; color:var(--cream-dim); white-space:nowrap; letter-spacing:.02em; transition:color .15s; cursor:pointer;}
+  .cat-nav a:hover, .cat-nav a.active{color:var(--gold-light);}
+
+  .hero{position:relative; background:var(--ink); color:var(--cream); padding:64px 0 78px; overflow:hidden;}
+  .hero::before{content:''; position:absolute; inset:0; background:radial-gradient(circle at 82% 30%, rgba(201,162,75,.14), transparent 45%), radial-gradient(circle at 15% 80%, rgba(240,201,212,.10), transparent 40%); pointer-events:none;}
+  .hero-ring{position:absolute; right:-90px; top:50%; transform:translateY(-50%); width:460px; height:460px; border:1px solid rgba(201,162,75,.35); border-radius:50%; opacity:.6;}
+  .hero-inner{position:relative; display:flex; align-items:center; gap:40px;}
+  .hero-copy{flex:1; max-width:560px;}
+  .hero-eyebrow{display:flex; align-items:center; gap:10px; font-size:11.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--gold-light); margin-bottom:18px;}
+  .hero-eyebrow::before{content:''; width:30px; height:1px; background:var(--gold-light);}
+  .hero h1{font-size:48px; line-height:1.12; font-weight:600; margin-bottom:18px;}
+  .hero h1 em{font-style:italic; font-weight:500;}
+  .hero p{font-size:15.5px; line-height:1.7; color:#cfc9bd; max-width:440px; margin-bottom:30px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-light),var(--gold)); color:var(--ink); padding:14px 30px; border-radius:30px; font-size:13.5px; font-weight:600; letter-spacing:.03em; box-shadow:0 8px 20px rgba(201,162,75,.25); transition:transform .15s; display:inline-block;}
+  .btn-gold:hover{transform:translateY(-2px);}
+  .btn-outline{border:1px solid rgba(250,246,239,.4); color:var(--cream); padding:14px 28px; border-radius:30px; font-size:13.5px; letter-spacing:.03em; transition:border-color .15s,color .15s;}
+  .btn-outline:hover{border-color:var(--gold-light); color:var(--gold-light);}
+  .hero-visual{flex-shrink:0; width:260px; display:flex; justify-content:center;}
+  .hero-visual img{width:230px; border-radius:16px; filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));}
+
+  .trust-strip{background:var(--cream-dim); border-bottom:1px solid var(--line);}
+  .trust-strip .wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:18px 20px;}
+  .trust-item{display:flex; align-items:center; gap:10px; font-size:12.5px; color:#55503f;}
+  .trust-item svg{width:22px; height:22px; stroke:var(--gold-deep); fill:none; stroke-width:1.5; flex-shrink:0;}
+  .trust-item b{display:block; color:var(--ink); font-size:13px;}
+
+  .section{padding:56px 0;}
+  .section-head{display:flex; align-items:end; justify-content:space-between; margin-bottom:28px; gap:20px;}
+  .section-head .eyebrow{font-size:11px; letter-spacing:.25em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:8px;}
+  .section-head h2{font-size:30px; font-weight:600;}
+
+  .chip-row{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:40px;}
+  .chip{padding:9px 20px; border-radius:30px; border:1px solid var(--line); background:#fff; font-size:13px; color:#4a4638; transition:all .15s;}
+  .chip.active, .chip:hover{background:var(--ink); color:var(--gold-light); border-color:var(--ink);}
+
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .empty-state{grid-column:1/-1; text-align:center; padding:60px 20px; color:#8a8571;}
+  .card{background:#fff; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); transition:box-shadow .2s, transform .2s; display:flex; flex-direction:column;}
+  .card:hover{box-shadow:var(--shadow); transform:translateY(-3px);}
+  .card-media{position:relative; aspect-ratio:3/4; background:var(--cream-dim); display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .card-media svg{width:62%; height:62%;}
+  .card-media img{width:100%; height:100%; object-fit:cover;}
+  .badge{position:absolute; top:10px; left:10px; background:var(--ink); color:var(--gold-light); font-size:10px; letter-spacing:.05em; padding:4px 9px; border-radius:20px; text-transform:uppercase;}
+  .card-body{padding:14px 14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;}
+  .card-body .brand-line{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-deep);}
+  .card-body .title{font-size:14px; font-weight:500; line-height:1.35; min-height:38px;}
+  .rating{display:flex; align-items:center; gap:6px; font-size:11.5px; color:#7a755f;}
+  .rating .stars{background:var(--success); color:#fff; padding:2px 6px; border-radius:4px; font-size:11px; display:inline-flex; align-items:center; gap:2px;}
+  .price-row{display:flex; align-items:center; gap:8px; margin-top:2px; flex-wrap:wrap;}
+  .price-row .now{font-size:16px; font-weight:700;}
+  .price-row .mrp{font-size:12.5px; color:#a49f8d; text-decoration:line-through;}
+  .price-row .off{font-size:12px; color:var(--success); font-weight:600;}
+  .add-btn{margin-top:10px; width:100%; padding:10px; border-radius:8px; background:var(--ink); color:var(--gold-light); font-size:12.5px; font-weight:600; letter-spacing:.04em; display:flex; align-items:center; justify-content:center; gap:8px; transition:background .15s;}
+  .add-btn:hover{background:var(--gold-deep); color:var(--ink);}
+  .add-btn.added{background:var(--success); color:#fff;}
+  .add-btn:disabled{opacity:.5; cursor:not-allowed;}
+
+  .promo-banner{background:linear-gradient(120deg,var(--blush) 0%, var(--cream-dim) 60%); border-radius:20px; padding:44px 46px; display:flex; align-items:center; justify-content:space-between; margin:56px 0; border:1px solid var(--line); gap:20px;}
+  .promo-banner h3{font-size:26px; font-weight:600; margin-bottom:8px;}
+  .promo-banner p{font-size:13.5px; color:#5c5748; max-width:400px;}
+
+  footer{background:var(--ink); color:#c9c4b6; padding:56px 0 0; margin-top:60px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:34px; padding-bottom:40px; border-bottom:1px solid #2a2620;}
+  .footer-grid h4{color:var(--gold-light); font-size:13px; letter-spacing:.06em; margin-bottom:16px; text-transform:uppercase;}
+  .footer-grid ul{list-style:none;}
+  .footer-grid li{margin-bottom:10px; font-size:13px; opacity:.85;}
+  .footer-about{font-size:13px; line-height:1.7; opacity:.8; max-width:280px;}
+  .pay-icons{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+  .pay-icons span{background:#fff; color:var(--ink); font-size:10.5px; font-weight:700; padding:6px 10px; border-radius:5px; letter-spacing:.02em;}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding:20px 0; font-size:12px; opacity:.7; flex-wrap:wrap; gap:10px;}
+
+  .overlay{position:fixed; inset:0; background:rgba(10,9,8,.55); z-index:90; opacity:0; pointer-events:none; transition:opacity .25s;}
+  .overlay.show{opacity:1; pointer-events:auto;}
+  .drawer{position:fixed; top:0; right:0; height:100%; width:420px; max-width:92vw; background:var(--cream); z-index:95; box-shadow:-10px 0 30px rgba(0,0,0,.2); transform:translateX(100%); transition:transform .3s ease; display:flex; flex-direction:column;}
+  .drawer.show{transform:translateX(0);}
+  .drawer-head{display:flex; align-items:center; justify-content:space-between; padding:20px 22px; border-bottom:1px solid var(--line); background:var(--ink); color:var(--cream);}
+  .drawer-head h3{font-size:17px; font-weight:600;}
+  .drawer-head button{background:none; color:var(--cream); font-size:20px; line-height:1;}
+  .drawer-body{flex:1; overflow-y:auto; padding:18px 22px;}
+  .cart-line{display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--line);}
+  .cart-line .thumb{width:64px; height:80px; background:var(--cream-dim); border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .cart-line .thumb svg{width:70%; height:70%;}
+  .cart-line .thumb img{width:100%; height:100%; object-fit:cover;}
+  .cart-line .info{flex:1; display:flex; flex-direction:column; gap:4px;}
+  .cart-line .name{font-size:13px; font-weight:500;}
+  .cart-line .qty-row{display:flex; align-items:center; gap:10px; margin-top:4px;}
+  .qty-stepper{display:flex; align-items:center; border:1px solid var(--line); border-radius:6px;}
+  .qty-stepper button{width:26px; height:26px; background:none; font-size:15px;}
+  .qty-stepper span{width:26px; text-align:center; font-size:13px;}
+  .remove-link{font-size:11.5px; color:var(--danger); border-bottom:1px solid var(--danger); cursor:pointer;}
+  .cart-line .price{font-size:13.5px; font-weight:700; white-space:nowrap;}
+  .empty-cart{text-align:center; padding:60px 20px; color:#8a8571;}
+  .empty-cart svg{width:56px; height:56px; margin:0 auto 14px; stroke:#c9c2a8; fill:none; stroke-width:1.2;}
+  .drawer-foot{padding:18px 22px; border-top:1px solid var(--line); background:#fff;}
+  .sum-row{display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:8px; color:#4a4638;}
+  .sum-row.total{font-size:16px; font-weight:700; color:var(--ink); margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);}
+  .checkout-btn{width:100%; padding:15px; background:var(--ink); color:var(--gold-light); border-radius:10px; font-size:14px; font-weight:600; margin-top:14px; letter-spacing:.03em;}
+
+  .modal{position:fixed; inset:0; z-index:110; display:none; align-items:flex-start; justify-content:center; overflow-y:auto; padding:36px 16px;}
+  .modal.show{display:flex;}
+  .modal-card{background:#fff; width:100%; max-width:920px; border-radius:16px; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.35);}
+  .modal-head{display:flex; align-items:center; justify-content:space-between; padding:20px 26px; background:var(--ink); color:var(--cream);}
+  .modal-head .steps{display:flex; gap:18px; font-size:12px; color:#a39d8a;}
+  .modal-head .steps span.active{color:var(--gold-light); font-weight:600;}
+  .modal-head button{background:none; color:var(--cream); font-size:20px;}
+  .modal-body{display:flex; min-height:420px;}
+  .checkout-main{flex:1.5; padding:26px; border-right:1px solid var(--line);}
+  .checkout-side{flex:1; padding:26px; background:var(--cream-dim);}
+  .co-step{display:none;}
+  .co-step.active{display:block;}
+  .co-step h4{font-size:16px; margin-bottom:16px; font-weight:600;}
+  .field-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .field{margin-bottom:12px;}
+  .field.full{grid-column:1/-1;}
+  .field label{display:block; font-size:11.5px; color:#6b6753; margin-bottom:5px; letter-spacing:.02em;}
+  .field input, .field select{width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font-size:13.5px; font-family:inherit; outline:none;}
+  .field input:focus, .field select:focus{border-color:var(--gold);}
+  .field-error{font-size:11px; color:var(--danger); margin-top:4px; display:none;}
+  .pay-options{display:flex; flex-direction:column; gap:10px; margin-bottom:16px;}
+  .pay-opt{border:1px solid var(--line); border-radius:10px; padding:14px 16px; cursor:pointer; transition:border-color .15s,background .15s;}
+  .pay-opt.selected{border-color:var(--gold-deep); background:#fdf9ef;}
+  .pay-opt-head{display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:500;}
+  .pay-opt-head input{accent-color:var(--gold-deep);}
+  .pay-opt-detail{display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);}
+  .pay-opt.selected .pay-opt-detail{display:block;}
+  .upi-apps{display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
+  .upi-apps span{background:var(--cream-dim); border:1px solid var(--line); padding:7px 12px; border-radius:8px; font-size:12px;}
+  .bank-list{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .bank-list label{display:flex; align-items:center; gap:8px; font-size:12.5px; border:1px solid var(--line); padding:9px 10px; border-radius:7px;}
+  .side-item{display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); font-size:12.5px;}
+  .side-item .thumb{width:44px; height:56px; background:#fff; border-radius:6px; flex-shrink:0; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .side-item .thumb svg{width:70%; height:70%;}
+  .side-item .thumb img{width:100%; height:100%; object-fit:cover;}
+  .place-order-btn{width:100%; padding:15px; background:linear-gradient(180deg,var(--gold-light),var(--gold)); color:var(--ink); border-radius:10px; font-size:14px; font-weight:700; margin-top:16px; letter-spacing:.02em;}
+  .place-order-btn:disabled{opacity:.6;}
+  .co-nav{display:flex; justify-content:space-between; margin-top:20px;}
+  .btn-secondary{padding:12px 22px; border:1px solid var(--line); border-radius:8px; font-size:13px; background:#fff;}
+  .btn-primary{padding:12px 26px; background:var(--ink); color:var(--gold-light); border-radius:8px; font-size:13px; font-weight:600;}
+  .form-msg{font-size:12px; color:var(--danger); margin-bottom:10px; display:none;}
+
+  .success-view{padding:60px 40px; text-align:center;}
+  .success-view .tick{width:74px; height:74px; border-radius:50%; background:var(--success); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-size:34px;}
+  .success-view h3{font-size:24px; margin-bottom:10px;}
+  .success-view p{font-size:13.5px; color:#6b6753; margin-bottom:6px;}
+  .order-id{display:inline-block; background:var(--cream-dim); padding:8px 18px; border-radius:8px; font-weight:600; margin:14px 0; letter-spacing:.03em;}
+
+  @media(max-width:980px){
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .hero-inner{flex-direction:column; text-align:center;}
+    .hero-copy{max-width:100%;}
+    .hero p{margin-left:auto; margin-right:auto;}
+    .hero h1{font-size:36px;}
+    .trust-strip .wrap{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .search-form{order:3; flex-basis:100%; margin-top:10px;}
+    .header-row{flex-wrap:wrap; height:auto; padding:12px 0;}
+    .modal-body{flex-direction:column;}
+    .checkout-main{border-right:none; border-bottom:1px solid var(--line);}
+  }
+  @media(max-width:560px){
+    .grid{grid-template-columns:repeat(2,1fr); gap:12px;}
+    .section{padding:36px 0;}
+    .promo-banner{flex-direction:column; text-align:center; padding:30px 24px;}
+    .field-grid{grid-template-columns:1fr;}
+    .bank-list{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="utility-bar">
+  <div class="wrap">
+    <span>Free delivery on orders above ₹999 · Easy 7-day returns</span>
+    <span>Help &amp; Support</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">
+      <img src="/logo.jpg" alt="Vastré Collection logo">
+      <div class="brand-text">
+        <div class="name gold-text">Vastré</div>
+        <div class="tag">Vastré Collection</div>
+      </div>
+    </div>
+    <form class="search-form" onsubmit="event.preventDefault(); searchProducts();">
+      <input type="text" id="searchInput" placeholder="Search for sarees, gowns, kurtis, lehengas...">
+      <button type="submit" aria-label="Search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </form>
+    <div class="header-actions">
+      <button class="action" onclick="openTrackOrder()">
+        <svg viewBox="0 0 24 24"><rect x="1" y="7" width="15" height="10" rx="2"/><path d="M16 10h3l3 3v4h-6"/><circle cx="6" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/></svg>
+        Track
+      </button>
+      <button class="action" onclick="openCart()">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        Bag
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="cat-nav">
+    <div class="wrap" id="navCats"></div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-ring"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">The Vastré Edit</div>
+      <h1>Draped in <em class="gold-text">elegance</em>,<br>made for every woman.</h1>
+      <p>Discover Vastré Collection's curated range of gowns, sarees, lehengas and everyday ethnic wear — thoughtfully designed, effortlessly graceful.</p>
+      <div class="hero-ctas">
+        <a href="#shop" class="btn-gold">Shop the Collection</a>
+        <a href="#shop" class="btn-outline">New Arrivals</a>
+      </div>
+    </div>
+    <div class="hero-visual"><img src="/logo.jpg" alt="Vastré Collection"></div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="wrap">
+    <div class="trust-item"><svg viewBox="0 0 24 24"><rect x="1" y="7" width="15" height="10" rx="2"/><path d="M16 10h3l3 3v4h-6"/><circle cx="6" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/></svg><div><b>Fast Delivery</b>Pan-India shipping</div></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M3 12l4-8h10l4 8"/><path d="M3 12l9 9 9-9"/></svg><div><b>Easy Returns</b>7-day return window</div></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>Secure Payments</b>UPI, cards &amp; more</div></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><div><b>Cash on Delivery</b>Pay when it arrives</div></div>
+  </div>
+</div>
+
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Vastré Collection</div>
+        <h2 id="gridTitle">Shop Women's Ethnic &amp; Western Wear</h2>
+      </div>
+    </div>
+    <div class="chip-row" id="chipRow"></div>
+    <div class="grid" id="productGrid"><div class="empty-state">Loading products…</div></div>
+
+    <div class="promo-banner">
+      <div>
+        <h3>Festive Sale — up to 40% off</h3>
+        <p>Handpicked gowns and sarees from Vastré Collection, styled for weddings, festivals and everyday grace.</p>
+      </div>
+      <a href="#shop" class="btn-gold" style="background:var(--ink); color:var(--gold-light);">Explore Sale</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img src="/logo.jpg" alt="Vastré Collection" style="height:60px; margin-bottom:14px; border-radius:6px;">
+        <p class="footer-about">Vastré Collection is a women's fashion house crafting gowns, sarees, lehengas and ethnic wear that blend timeless elegance with modern ease.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li>Gowns</li><li>Sarees</li><li>Lehengas</li><li>Kurtis &amp; Sets</li><li>New Arrivals</li></ul></div>
+      <div><h4>Support</h4><ul><li onclick="openTrackOrder()" style="cursor:pointer;">Track Your Order</li><li>Returns &amp; Refunds</li><li>Shipping Policy</li><li>Size Guide</li><li>Contact Us</li></ul></div>
+      <div>
+        <h4>Pay With</h4>
+        <div class="pay-icons"><span>UPI</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>Net Banking</span><span>Paytm</span><span>COD</span></div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Vastré Collection. All rights reserved.</span>
+      <span><a href="/admin.html" style="opacity:.6;">Admin login</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h3>Your Bag</h3><button onclick="closeAll()">&times;</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot" style="display:none;">
+    <div class="sum-row"><span>Item Total</span><span id="sumSubtotal">₹0</span></div>
+    <div class="sum-row"><span>Delivery</span><span id="sumDelivery">₹0</span></div>
+    <div class="sum-row total"><span>Order Total</span><span id="sumTotal">₹0</span></div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="steps">
+        <span id="stepLabel1" class="active">1. Address</span>
+        <span id="stepLabel2">2. Payment</span>
+        <span id="stepLabel3">3. Confirm</span>
+      </div>
+      <button onclick="closeAll()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="checkout-main">
+
+        <div class="co-step active" id="coStep1">
+          <h4>Delivery Address</h4>
+          <div class="form-msg" id="addrMsg"></div>
+          <div class="field-grid">
+            <div class="field"><label>Full Name</label><input type="text" id="fName" placeholder="Full name"></div>
+            <div class="field"><label>Mobile Number</label><input type="tel" id="fPhone" placeholder="10-digit mobile number" maxlength="10"></div>
+            <div class="field full"><label>Address</label><input type="text" id="fAddr" placeholder="House no., street, area"></div>
+            <div class="field"><label>City</label><input type="text" id="fCity" placeholder="City"></div>
+            <div class="field"><label>State</label><input type="text" id="fState" placeholder="State"></div>
+            <div class="field"><label>Pincode</label><input type="text" id="fPin" placeholder="6-digit pincode" maxlength="6"></div>
+            <div class="field"><label>Address Type</label><select id="fType"><option>Home</option><option>Work</option><option>Other</option></select></div>
+          </div>
+          <div class="co-nav"><span></span><button class="btn-primary" onclick="validateAddress()">Continue to Payment</button></div>
+        </div>
+
+        <div class="co-step" id="coStep2">
+          <h4>Select Payment Method</h4>
+          <div class="pay-options" id="payOptions">
+            <div class="pay-opt selected" data-pay="upi" onclick="selectPay('upi')">
+              <div class="pay-opt-head"><input type="radio" name="pay" checked> UPI (GPay, PhonePe, Paytm &amp; more)</div>
+              <div class="pay-opt-detail"><div class="upi-apps"><span>Google Pay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span></div><div class="field"><label>UPI ID</label><input type="text" placeholder="yourname@upi"></div></div>
+            </div>
+            <div class="pay-opt" data-pay="card" onclick="selectPay('card')">
+              <div class="pay-opt-head"><input type="radio" name="pay"> Credit / Debit Card</div>
+              <div class="pay-opt-detail">
+                <div class="field full"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456"></div>
+                <div class="field-grid"><div class="field"><label>Expiry</label><input type="text" placeholder="MM/YY"></div><div class="field"><label>CVV</label><input type="text" placeholder="•••"></div></div>
+                <div class="field full"><label>Name on Card</label><input type="text" placeholder="Cardholder name"></div>
+              </div>
+            </div>
+            <div class="pay-opt" data-pay="netbanking" onclick="selectPay('netbanking')">
+              <div class="pay-opt-head"><input type="radio" name="pay"> Net Banking</div>
+              <div class="pay-opt-detail"><div class="bank-list">
+                <label><input type="radio" name="bank"> SBI</label><label><input type="radio" name="bank"> HDFC Bank</label>
+                <label><input type="radio" name="bank"> ICICI Bank</label><label><input type="radio" name="bank"> Axis Bank</label>
+                <label><input type="radio" name="bank"> Kotak Bank</label><label><input type="radio" name="bank"> Other Banks</label>
+              </div></div>
+            </div>
+            <div class="pay-opt" data-pay="wallet" onclick="selectPay('wallet')">
+              <div class="pay-opt-head"><input type="radio" name="pay"> Wallets</div>
+              <div class="pay-opt-detail"><div class="upi-apps"><span>Paytm Wallet</span><span>Amazon Pay</span><span>Mobikwik</span></div></div>
+            </div>
+            <div class="pay-opt" data-pay="cod" onclick="selectPay('cod')">
+              <div class="pay-opt-head"><input type="radio" name="pay"> Cash on Delivery</div>
+              <div class="pay-opt-detail"><p style="font-size:12.5px; color:#6b6753;">Pay in cash when your order is delivered. A small COD fee of ₹25 may apply.</p></div>
+            </div>
+          </div>
+          <div class="co-nav"><button class="btn-secondary" onclick="goStep(1)">Back</button><button class="btn-primary" onclick="goStep(3)">Review Order</button></div>
+        </div>
+
+        <div class="co-step" id="coStep3">
+          <div id="reviewContent"></div>
+          <div class="co-nav"><button class="btn-secondary" onclick="goStep(2)">Back</button><span></span></div>
+        </div>
+
+        <div class="co-step" id="coStepSuccess">
+          <div class="success-view">
+            <div class="tick">✓</div>
+            <h3>Order Placed Successfully!</h3>
+            <p>Thank you for shopping with Vastré Collection.</p>
+            <div class="order-id" id="orderIdDisplay"></div>
+            <p>Save this order ID to track your order anytime.</p>
+            <button class="btn-gold" style="margin-top:18px;" onclick="closeAll()">Continue Shopping</button>
+          </div>
+        </div>
+
+      </div>
+      <div class="checkout-side">
+        <h4 style="font-size:14px; margin-bottom:12px;">Order Summary</h4>
+        <div id="sideItems"></div>
+        <div class="sum-row" style="margin-top:14px;"><span>Item Total</span><span id="coSubtotal">₹0</span></div>
+        <div class="sum-row"><span>Delivery</span><span id="coDelivery">₹0</span></div>
+        <div class="sum-row total"><span>Total Payable</span><span id="coTotal">₹0</span></div>
+        <button class="place-order-btn" id="placeOrderBtn" style="display:none;" onclick="placeOrder()">Place Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Track order modal -->
+<div class="modal" id="trackModal">
+  <div class="modal-card" style="max-width:440px;">
+    <div class="modal-head"><div class="steps"><span class="active">Track Your Order</span></div><button onclick="closeAll()">&times;</button></div>
+    <div style="padding:26px;">
+      <div class="field"><label>Order ID</label><input type="text" id="trackCode" placeholder="e.g. VAS482913"></div>
+      <div class="field"><label>Mobile Number used for order</label><input type="tel" id="trackPhone" placeholder="10-digit mobile number" maxlength="10"></div>
+      <button class="btn-primary" style="width:100%; padding:13px;" onclick="trackOrder()">Track Order</button>
+      <div id="trackResult" style="margin-top:16px; font-size:13px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = '';
+let PRODUCTS = [];
+let CATEGORIES = ['All'];
+let activeCat = 'All';
+let cart = [];
+let selectedPayment = 'upi';
+
+function dressSVG(color){
+  return `<svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 8 C44 8 40 14 40 20 L36 34 C20 40 10 70 8 118 C8 124 12 128 18 128 L82 128 C88 128 92 124 92 118 C90 70 80 40 64 34 L60 20 C60 14 56 8 50 8 Z" fill="${color}" opacity="0.92"/>
+    <path d="M40 20 C40 27 44 32 50 32 C56 32 60 27 60 20" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.6"/>
+    <path d="M50 32 L46 118 M50 32 L54 118" stroke="#ffffff" stroke-width="1" opacity="0.35"/>
+    <circle cx="30" cy="70" r="1.6" fill="#fff" opacity="0.7"/><circle cx="66" cy="90" r="1.6" fill="#fff" opacity="0.7"/><circle cx="44" cy="110" r="1.6" fill="#fff" opacity="0.7"/>
+  </svg>`;
+}
+function productMedia(p){
+  return p.image_path ? `<img src="${p.image_path}" alt="${p.name}">` : dressSVG(p.color || '#c9a24b');
+}
+
+async function loadProducts(){
+  try{
+    const res = await fetch(`${API}/api/products`);
+    PRODUCTS = await res.json();
+    CATEGORIES = ['All', ...new Set(PRODUCTS.map(p=>p.category))];
+    renderNav(); renderChips(); renderProducts();
+  }catch(e){
+    document.getElementById('productGrid').innerHTML = '<div class="empty-state">Could not load products. Please refresh.</div>';
+  }
+}
+
+function renderNav(){
+  document.getElementById('navCats').innerHTML = CATEGORIES.filter(c=>c!=='All').map(c=>`<a onclick="filterCat('${c}')">${c}</a>`).join('');
+}
+function renderChips(){
+  document.getElementById('chipRow').innerHTML = CATEGORIES.map(c=>`<button class="chip ${c===activeCat?'active':''}" onclick="filterCat('${c}')">${c}</button>`).join('');
+}
+function filterCat(c){
+  activeCat = c;
+  document.getElementById('gridTitle').textContent = c==='All' ? "Shop Women's Ethnic & Western Wear" : `Shop ${c}`;
+  renderChips(); renderProducts();
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+function searchProducts(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const grid = document.getElementById('productGrid');
+  const list = PRODUCTS.filter(p=> (activeCat==='All'||p.category===activeCat) && p.name.toLowerCase().includes(q));
+  renderList(list);
+}
+
+function renderProducts(){
+  const list = PRODUCTS.filter(p=> activeCat==='All' || p.category===activeCat);
+  renderList(list);
+}
+function renderList(list){
+  const grid = document.getElementById('productGrid');
+  if(list.length===0){ grid.innerHTML = '<div class="empty-state">No products found.</div>'; return; }
+  grid.innerHTML = list.map(p=>{
+    const off = Math.round((1-p.price/p.mrp)*100);
+    return `
+    <div class="card">
+      <div class="card-media">
+        ${off>=25?`<span class="badge">${off}% OFF</span>`:''}
+        ${productMedia(p)}
+      </div>
+      <div class="card-body">
+        <div class="brand-line">Vastré Collection</div>
+        <div class="title">${p.name}</div>
+        <div class="rating"><span class="stars">${p.rating} ★</span> (${p.reviews})</div>
+        <div class="price-row">
+          <span class="now">₹${p.price.toLocaleString('en-IN')}</span>
+          <span class="mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
+          <span class="off">${off}% off</span>
+        </div>
+        <button class="add-btn" id="addbtn-${p.id}" onclick="addToCart(${p.id})" ${p.stock<=0?'disabled':''}>
+          ${p.stock<=0 ? 'Out of Stock' : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg> Add to Bag`}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addToCart(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  const existing = cart.find(x=>x.id===id);
+  if(existing){ existing.qty++; } else { cart.push({...p, qty:1}); }
+  updateCartUI();
+  const btn = document.getElementById('addbtn-'+id);
+  if(btn){ btn.classList.add('added'); btn.textContent='✓ Added'; setTimeout(()=>renderProducts(),1000); }
+  openCart();
+}
+function changeQty(id, delta){
+  const item = cart.find(x=>x.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) cart = cart.filter(x=>x.id!==id);
+  updateCartUI();
+}
+function removeItem(id){ cart = cart.filter(x=>x.id!==id); updateCartUI(); }
+function cartTotals(){
+  const subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const delivery = subtotal>999 || subtotal===0 ? 0 : 79;
+  return {subtotal, delivery, total: subtotal+delivery};
+}
+function updateCartUI(){
+  document.getElementById('cartCount').textContent = cart.reduce((s,i)=>s+i.qty,0);
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  if(cart.length===0){
+    body.innerHTML = `<div class="empty-cart"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><p>Your bag is empty.<br>Add something beautiful from Vastré Collection.</p></div>`;
+    foot.style.display = 'none';
+  } else {
+    body.innerHTML = cart.map(i=>`
+      <div class="cart-line">
+        <div class="thumb">${productMedia(i)}</div>
+        <div class="info">
+          <div class="name">${i.name}</div>
+          <div class="qty-row"><div class="qty-stepper"><button onclick="changeQty(${i.id},-1)">−</button><span>${i.qty}</span><button onclick="changeQty(${i.id},1)">+</button></div>
+          <span class="remove-link" onclick="removeItem(${i.id})">Remove</span></div>
+        </div>
+        <div class="price">₹${(i.price*i.qty).toLocaleString('en-IN')}</div>
+      </div>`).join('');
+    foot.style.display = 'block';
+    const t = cartTotals();
+    document.getElementById('sumSubtotal').textContent = '₹'+t.subtotal.toLocaleString('en-IN');
+    document.getElementById('sumDelivery').textContent = t.delivery===0 ? 'FREE' : '₹'+t.delivery;
+    document.getElementById('sumTotal').textContent = '₹'+t.total.toLocaleString('en-IN');
+  }
+}
+
+function openCart(){ document.getElementById('overlay').classList.add('show'); document.getElementById('cartDrawer').classList.add('show'); document.getElementById('checkoutModal').classList.remove('show'); document.getElementById('trackModal').classList.remove('show'); }
+function closeAll(){ document.getElementById('overlay').classList.remove('show'); document.getElementById('cartDrawer').classList.remove('show'); document.getElementById('checkoutModal').classList.remove('show'); document.getElementById('trackModal').classList.remove('show'); }
+function openTrackOrder(){ document.getElementById('overlay').classList.add('show'); document.getElementById('trackModal').classList.add('show'); document.getElementById('cartDrawer').classList.remove('show'); }
+function openCheckout(){
+  if(cart.length===0) return;
+  document.getElementById('cartDrawer').classList.remove('show');
+  document.getElementById('checkoutModal').classList.add('show');
+  goStep(1); renderSide();
+}
+function renderSide(){
+  const t = cartTotals();
+  document.getElementById('sideItems').innerHTML = cart.map(i=>`<div class="side-item"><div class="thumb">${productMedia(i)}</div><div style="flex:1;">${i.name}<br><span style="color:#8a8571;">Qty ${i.qty}</span></div><div>₹${(i.price*i.qty).toLocaleString('en-IN')}</div></div>`).join('');
+  document.getElementById('coSubtotal').textContent = '₹'+t.subtotal.toLocaleString('en-IN');
+  document.getElementById('coDelivery').textContent = t.delivery===0 ? 'FREE' : '₹'+t.delivery;
+  document.getElementById('coTotal').textContent = '₹'+t.total.toLocaleString('en-IN');
+}
+function goStep(n){
+  ['coStep1','coStep2','coStep3','coStepSuccess'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById('coStep'+n).classList.add('active');
+  [1,2,3].forEach(i=>document.getElementById('stepLabel'+i).classList.toggle('active', i===n));
+  document.getElementById('placeOrderBtn').style.display = (n===3) ? 'block' : 'none';
+  if(n===3) renderReview();
+}
+function validateAddress(){
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const addr = document.getElementById('fAddr').value.trim();
+  const pin = document.getElementById('fPin').value.trim();
+  const msg = document.getElementById('addrMsg');
+  if(!name || !/^[0-9]{10}$/.test(phone) || !addr || !/^[0-9]{6}$/.test(pin)){
+    msg.style.display='block';
+    msg.textContent = 'Please fill name, address, a valid 10-digit mobile number, and 6-digit pincode.';
+    return;
+  }
+  msg.style.display='none';
+  goStep(2);
+}
+function selectPay(type){
+  selectedPayment = type;
+  document.querySelectorAll('.pay-opt').forEach(el=>{
+    const on = el.dataset.pay===type;
+    el.classList.toggle('selected', on);
+    el.querySelector('input[type=radio]').checked = on;
+  });
+}
+function renderReview(){
+  const name = document.getElementById('fName').value;
+  const addr = document.getElementById('fAddr').value;
+  const city = document.getElementById('fCity').value;
+  const state = document.getElementById('fState').value;
+  const pin = document.getElementById('fPin').value;
+  const payLabels = {upi:'UPI', card:'Credit / Debit Card', netbanking:'Net Banking', wallet:'Wallet', cod:'Cash on Delivery'};
+  document.getElementById('reviewContent').innerHTML = `
+    <h4>Review &amp; Confirm</h4>
+    <div style="background:var(--cream-dim); border-radius:10px; padding:16px; margin-bottom:14px;">
+      <b style="font-size:13px;">Deliver to</b>
+      <p style="font-size:13px; margin-top:6px; line-height:1.6; color:#4a4638;">${name}<br>${addr}, ${city}, ${state} ${pin}</p>
+    </div>
+    <div style="background:var(--cream-dim); border-radius:10px; padding:16px;">
+      <b style="font-size:13px;">Payment Method</b>
+      <p style="font-size:13px; margin-top:6px; color:#4a4638;">${payLabels[selectedPayment]}</p>
+    </div>
+    <p style="font-size:12px; color:#8a8571; margin-top:14px;">By placing this order you agree to Vastré Collection's Terms &amp; Return Policy.</p>`;
+}
+
+async function placeOrder(){
+  const btn = document.getElementById('placeOrderBtn');
+  btn.disabled = true; btn.textContent = 'Placing order…';
+  const payload = {
+    customer_name: document.getElementById('fName').value.trim(),
+    phone: document.getElementById('fPhone').value.trim(),
+    address: document.getElementById('fAddr').value.trim(),
+    city: document.getElementById('fCity').value.trim(),
+    state: document.getElementById('fState').value.trim(),
+    pincode: document.getElementById('fPin').value.trim(),
+    address_type: document.getElementById('fType').value,
+    payment_method: selectedPayment,
+    items: cart.map(i=>({product_id:i.id, qty:i.qty}))
+  };
+  try{
+    const res = await fetch(`${API}/api/orders`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || 'Could not place order');
+    document.getElementById('orderIdDisplay').textContent = 'Order ID: ' + data.order_code;
+    ['coStep1','coStep2','coStep3'].forEach(id=>document.getElementById(id).classList.remove('active'));
+    document.getElementById('coStepSuccess').classList.add('active');
+    btn.style.display = 'none';
+    document.getElementById('sideItems').innerHTML = '';
+    cart = []; updateCartUI();
+    loadProducts();
+  }catch(e){
+    alert(e.message);
+  }finally{
+    btn.disabled = false; btn.textContent = 'Place Order';
+  }
+}
+
+async function trackOrder(){
+  const code = document.getElementById('trackCode').value.trim();
+  const phone = document.getElementById('trackPhone').value.trim();
+  const box = document.getElementById('trackResult');
+  box.innerHTML = 'Searching…';
+  try{
+    const res = await fetch(`${API}/api/orders/track/${encodeURIComponent(code)}?phone=${encodeURIComponent(phone)}`);
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error);
+    box.innerHTML = `<div style="background:var(--cream-dim); padding:14px; border-radius:8px;">
+      <b>${data.order_code}</b> — ${data.order_status}<br>
+      Payment: ${data.payment_method.toUpperCase()} (${data.payment_status})<br>
+      Total: ₹${data.total.toLocaleString('en-IN')}<br>
+      Items: ${data.items.map(i=>`${i.product_name} x${i.qty}`).join(', ')}
+    </div>`;
+  }catch(e){ box.innerHTML = `<span style="color:var(--danger);">${e.message}</span>`; }
+}
+
+document.getElementById('searchInput').addEventListener('input', searchProducts);
+loadProducts();
+updateCartUI();
+</script>
+</body>
+</html>

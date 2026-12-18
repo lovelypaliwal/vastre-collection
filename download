@@ -1,0 +1,8 @@
+node_modules/
+.env
+db/vastre.db
+db/vastre.db-journal
+db/vastre.db-wal
+db/vastre.db-shm
+uploads/*
+!uploads/.gitkeep

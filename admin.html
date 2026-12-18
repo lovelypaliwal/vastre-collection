@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vastré Collection — Admin</title>
+<link rel="icon" href="/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#0a0908; --gold:#c9a24b; --gold-light:#e8cf8a; --cream:#faf6ef; --cream-dim:#f1e9db; --line:#e2dccb; --success:#3f7d54; --danger:#b3413a; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Poppins',sans-serif; background:var(--cream); color:var(--ink);}
+  h1,h2,h3{font-family:'Playfair Display',serif;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+  input,select,textarea{font-family:inherit;}
+  .hide{display:none !important;}
+
+  /* Login screen */
+  #loginScreen{min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--ink);}
+  .login-box{background:#fff; padding:38px 34px; border-radius:14px; width:100%; max-width:360px; box-shadow:0 20px 50px rgba(0,0,0,.3);}
+  .login-box img{height:54px; display:block; margin:0 auto 14px; border-radius:6px;}
+  .login-box h2{text-align:center; font-size:20px; margin-bottom:4px;}
+  .login-box p{text-align:center; font-size:12px; color:#8a8571; margin-bottom:22px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:11.5px; color:#6b6753; margin-bottom:5px;}
+  .field input, .field select, .field textarea{width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font-size:13.5px; outline:none;}
+  .field input:focus{border-color:var(--gold);}
+  .btn-gold{width:100%; padding:13px; background:linear-gradient(180deg,var(--gold-light),var(--gold)); color:var(--ink); border-radius:8px; font-weight:600; font-size:14px;}
+  .err-msg{color:var(--danger); font-size:12px; margin-top:10px; text-align:center; display:none;}
+
+  /* Dashboard */
+  #dashboard{display:none;}
+  #dashboard.show{display:block;}
+  header{background:var(--ink); color:var(--cream); padding:16px 26px; display:flex; align-items:center; justify-content:space-between;}
+  header .brand{display:flex; align-items:center; gap:10px;}
+  header img{height:38px; border-radius:5px;}
+  header .brand b{font-family:'Playfair Display',serif; font-size:17px;}
+  header .actions{display:flex; gap:10px; align-items:center;}
+  header .actions a, header .actions button{color:var(--gold-light); font-size:12.5px; background:none;}
+  .tabs{display:flex; gap:6px; background:#fff; border-bottom:1px solid var(--line); padding:0 26px;}
+  .tab{padding:14px 18px; font-size:13.5px; color:#6b6753; border-bottom:2px solid transparent;}
+  .tab.active{color:var(--ink); border-color:var(--gold); font-weight:600;}
+  .panel{padding:24px 26px; max-width:1200px; margin:0 auto;}
+  .panel-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:10px;}
+  .panel-head h2{font-size:22px;}
+  .stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px;}
+  .stat-card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px;}
+  .stat-card .num{font-size:24px; font-weight:700;}
+  .stat-card .lbl{font-size:12px; color:#8a8571;}
+
+  table{width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--line);}
+  th,td{padding:11px 12px; text-align:left; font-size:12.5px; border-bottom:1px solid var(--line);}
+  th{background:var(--cream-dim); font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:#6b6753;}
+  tr:last-child td{border-bottom:none;}
+  .prod-thumb{width:38px; height:48px; border-radius:5px; object-fit:cover; background:var(--cream-dim);}
+  .pill{padding:3px 9px; border-radius:20px; font-size:10.5px; font-weight:600; text-transform:capitalize;}
+  .pill.placed, .pill.pending{background:#fdf1d6; color:#8a6a1a;}
+  .pill.pending_cod{background:#fdf1d6; color:#8a6a1a;}
+  .pill.paid, .pill.delivered{background:#e2f0e5; color:var(--success);}
+  .pill.shipped{background:#e2e8f0; color:#3a5aa0;}
+  .pill.cancelled{background:#fbe4e2; color:var(--danger);}
+  select.status-select{font-size:11.5px; padding:5px 6px; border-radius:6px; border:1px solid var(--line);}
+  .row-actions{display:flex; gap:8px;}
+  .row-actions button{font-size:11.5px; padding:6px 10px; border-radius:6px; border:1px solid var(--line); background:#fff;}
+  .row-actions button.danger{color:var(--danger); border-color:#f0c9c4;}
+  .btn-small-gold{background:var(--ink); color:var(--gold-light); padding:9px 16px; border-radius:8px; font-size:12.5px; font-weight:600;}
+
+  /* Modal */
+  .modal-bg{position:fixed; inset:0; background:rgba(10,9,8,.5); display:none; align-items:center; justify-content:center; z-index:100; padding:20px;}
+  .modal-bg.show{display:flex;}
+  .modal-box{background:#fff; border-radius:14px; width:100%; max-width:520px; max-height:90vh; overflow-y:auto;}
+  .modal-box-head{padding:18px 22px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;}
+  .modal-box-head h3{font-size:17px;}
+  .modal-box-head button{background:none; font-size:20px;}
+  .modal-box-body{padding:22px;}
+  .field-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .msg-box{font-size:12px; padding:9px 12px; border-radius:6px; margin-bottom:12px; display:none;}
+  .msg-box.error{background:#fbe4e2; color:var(--danger); display:block;}
+  .msg-box.success{background:#e2f0e5; color:var(--success); display:block;}
+  .empty-note{text-align:center; padding:40px; color:#8a8571; font-size:13px;}
+</style>
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="login-box">
+    <img src="/logo.jpg" alt="Vastré">
+    <h2>Vastré Collection</h2>
+    <p>Admin Dashboard</p>
+    <div class="field"><label>Username</label><input type="text" id="loginUser" placeholder="admin"></div>
+    <div class="field"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••"></div>
+    <button class="btn-gold" onclick="login()">Log In</button>
+    <div class="err-msg" id="loginErr"></div>
+  </div>
+</div>
+
+<div id="dashboard">
+  <header>
+    <div class="brand"><img src="/logo.jpg" alt=""><b>Vastré Collection — Admin</b></div>
+    <div class="actions">
+      <a href="/" target="_blank">View Store ↗</a>
+      <button onclick="logout()">Log Out</button>
+    </div>
+  </header>
+  <div class="tabs">
+    <div class="tab active" data-tab="overview" onclick="switchTab('overview')">Overview</div>
+    <div class="tab" data-tab="products" onclick="switchTab('products')">Products</div>
+    <div class="tab" data-tab="orders" onclick="switchTab('orders')">Orders</div>
+    <div class="tab" data-tab="settings" onclick="switchTab('settings')">Settings</div>
+  </div>
+
+  <!-- Overview -->
+  <div class="panel" id="tab-overview">
+    <div class="panel-head"><h2>Overview</h2></div>
+    <div class="stat-row" id="statRow"></div>
+    <h3 style="font-size:15px; margin-bottom:10px;">Recent Orders</h3>
+    <table id="recentOrdersTable"><thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Placed</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <!-- Products -->
+  <div class="panel hide" id="tab-products">
+    <div class="panel-head">
+      <h2>Products</h2>
+      <button class="btn-small-gold" onclick="openProductModal()">+ Add Product</button>
+    </div>
+    <table><thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>MRP</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="productsTable"></tbody></table>
+  </div>
+
+  <!-- Orders -->
+  <div class="panel hide" id="tab-orders">
+    <div class="panel-head"><h2>Orders</h2></div>
+    <table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Pay Status</th><th>Order Status</th><th>Placed</th></tr></thead><tbody id="ordersTable"></tbody></table>
+  </div>
+
+  <!-- Settings -->
+  <div class="panel hide" id="tab-settings">
+    <div class="panel-head"><h2>Settings</h2></div>
+    <div style="background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px; max-width:420px;">
+      <h3 style="font-size:15px; margin-bottom:14px;">Change Admin Password</h3>
+      <div class="msg-box" id="pwMsg"></div>
+      <div class="field"><label>Current Password</label><input type="password" id="curPass"></div>
+      <div class="field"><label>New Password (min 6 characters)</label><input type="password" id="newPass"></div>
+      <button class="btn-small-gold" onclick="changePassword()">Update Password</button>
+    </div>
+    <div style="background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px; max-width:420px; margin-top:18px;">
+      <h3 style="font-size:15px; margin-bottom:8px;">Accepting Real Payments</h3>
+      <p style="font-size:12.5px; color:#6b6753; line-height:1.7;">Cash on Delivery already works end-to-end. To accept real UPI / card / net banking payments, sign up with a payment gateway (e.g. Razorpay), then add your API keys to the server's <code>.env</code> file as described in the README.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Product Add/Edit Modal -->
+<div class="modal-bg" id="productModalBg">
+  <div class="modal-box">
+    <div class="modal-box-head"><h3 id="productModalTitle">Add Product</h3><button onclick="closeProductModal()">&times;</button></div>
+    <div class="modal-box-body">
+      <div class="msg-box" id="productMsg"></div>
+      <input type="hidden" id="pId">
+      <div class="field"><label>Product Name</label><input type="text" id="pName" placeholder="e.g. Rosé Trail Evening Gown"></div>
+      <div class="field-grid">
+        <div class="field"><label>Category</label>
+          <select id="pCategory">
+            <option>Gowns</option><option>Sarees</option><option>Lehengas</option><option>Kurtis</option><option>Western Wear</option><option>Ethnic Wear</option><option>Handbags</option><option>Jewellery</option>
+          </select>
+        </div>
+        <div class="field"><label>Stock Quantity</label><input type="number" id="pStock" value="20"></div>
+        <div class="field"><label>Selling Price (₹)</label><input type="number" id="pPrice" placeholder="1999"></div>
+        <div class="field"><label>MRP (₹)</label><input type="number" id="pMrp" placeholder="3499"></div>
+      </div>
+      <div class="field"><label>Description</label><textarea id="pDesc" rows="3" placeholder="Fabric, fit, occasion..."></textarea></div>
+      <div class="field"><label>Product Photo (optional — leave blank to use a placeholder)</label><input type="file" id="pImage" accept="image/png,image/jpeg,image/webp"></div>
+      <div class="field"><label>Active (visible in store)</label><select id="pActive"><option value="1">Yes</option><option value="0">No</option></select></div>
+      <button class="btn-gold" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let TOKEN = null;
+let PRODUCTS_CACHE = [];
+
+function authHeaders(json=true){
+  const h = { Authorization: 'Bearer ' + TOKEN };
+  if(json) h['Content-Type'] = 'application/json';
+  return h;
+}
+
+async function login(){
+  const username = document.getElementById('loginUser').value.trim();
+  const password = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginErr');
+  try{
+    const res = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({username,password}) });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error);
+    TOKEN = data.token;
+    sessionStorage_set(TOKEN);
+    err.style.display='none';
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('dashboard').classList.add('show');
+    loadAll();
+  }catch(e){
+    err.textContent = e.message;
+    err.style.display='block';
+  }
+}
+// in-memory only (no browser storage per platform constraints) - token lives for this tab session
+let MEMORY_TOKEN = null;
+function sessionStorage_set(t){ MEMORY_TOKEN = t; }
+function logout(){ TOKEN=null; MEMORY_TOKEN=null; document.getElementById('dashboard').classList.remove('show'); document.getElementById('loginScreen').style.display='flex'; }
+
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+  ['overview','products','orders','settings'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hide', t!==name));
+}
+
+async function loadAll(){
+  await Promise.all([loadOverview(), loadProducts(), loadOrders()]);
+}
+
+async function loadOverview(){
+  const res = await fetch('/api/orders', { headers: authHeaders(false) });
+  const orders = await res.json();
+  const totalRevenue = orders.filter(o=>o.payment_status==='paid' || o.payment_method==='cod').reduce((s,o)=>s+o.total,0);
+  document.getElementById('statRow').innerHTML = `
+    <div class="stat-card"><div class="num">${orders.length}</div><div class="lbl">Total Orders</div></div>
+    <div class="stat-card"><div class="num">₹${totalRevenue.toLocaleString('en-IN')}</div><div class="lbl">Total Order Value</div></div>
+    <div class="stat-card"><div class="num">${orders.filter(o=>o.order_status==='placed').length}</div><div class="lbl">Pending Fulfilment</div></div>
+    <div class="stat-card"><div class="num">${PRODUCTS_CACHE.length}</div><div class="lbl">Products Listed</div></div>`;
+  const tbody = document.querySelector('#recentOrdersTable tbody');
+  tbody.innerHTML = orders.slice(0,8).map(o=>`
+    <tr><td>${o.order_code}</td><td>${o.customer_name}</td><td>₹${o.total.toLocaleString('en-IN')}</td><td>${o.payment_method.toUpperCase()}</td>
+    <td><span class="pill ${o.order_status}">${o.order_status}</span></td><td>${new Date(o.created_at).toLocaleDateString('en-IN')}</td></tr>`).join('') || `<tr><td colspan="6" class="empty-note">No orders yet.</td></tr>`;
+}
+
+async function loadProducts(){
+  const res = await fetch('/api/products/admin/all', { headers: authHeaders(false) });
+  const products = await res.json();
+  PRODUCTS_CACHE = products;
+  const tbody = document.getElementById('productsTable');
+  tbody.innerHTML = products.map(p=>`
+    <tr>
+      <td><img class="prod-thumb" src="${p.image_path || '/logo.jpg'}"></td>
+      <td>${p.name}</td><td>${p.category}</td><td>₹${p.price}</td><td>₹${p.mrp}</td><td>${p.stock}</td>
+      <td><span class="pill ${p.active? 'paid':'cancelled'}">${p.active? 'Active':'Hidden'}</span></td>
+      <td><div class="row-actions">
+        <button onclick='openProductModal(${JSON.stringify(p).replace(/'/g,"&#39;")})'>Edit</button>
+        <button class="danger" onclick="deleteProduct(${p.id})">Delete</button>
+      </div></td>
+    </tr>`).join('') || `<tr><td colspan="8" class="empty-note">No products yet. Click "Add Product" to create your first listing.</td></tr>`;
+}
+
+async function loadOrders(){
+  const res = await fetch('/api/orders', { headers: authHeaders(false) });
+  const orders = await res.json();
+  const tbody = document.getElementById('ordersTable');
+  const statuses = ['placed','shipped','delivered','cancelled'];
+  const payStatuses = ['pending','pending_cod','paid','failed','refunded'];
+  tbody.innerHTML = orders.map(o=>`
+    <tr>
+      <td>${o.order_code}</td>
+      <td>${o.customer_name}<br><span style="color:#8a8571;">${o.phone}</span></td>
+      <td>${o.items.map(i=>`${i.product_name} x${i.qty}`).join('<br>')}</td>
+      <td>₹${o.total.toLocaleString('en-IN')}</td>
+      <td>${o.payment_method.toUpperCase()}</td>
+      <td><select class="status-select" onchange="updateOrderStatus(${o.id}, 'payment_status', this.value)">
+        ${payStatuses.map(s=>`<option value="${s}" ${o.payment_status===s?'selected':''}>${s}</option>`).join('')}
+      </select></td>
+      <td><select class="status-select" onchange="updateOrderStatus(${o.id}, 'order_status', this.value)">
+        ${statuses.map(s=>`<option value="${s}" ${o.order_status===s?'selected':''}>${s}</option>`).join('')}
+      </select></td>
+      <td>${new Date(o.created_at).toLocaleString('en-IN')}</td>
+    </tr>`).join('') || `<tr><td colspan="8" class="empty-note">No orders yet.</td></tr>`;
+}
+
+async function updateOrderStatus(id, field, value){
+  await fetch(`/api/orders/${id}/status`, { method:'PUT', headers: authHeaders(), body: JSON.stringify({[field]: value}) });
+  loadOverview();
+}
+
+function openProductModal(p){
+  document.getElementById('productMsg').style.display='none';
+  document.getElementById('productModalTitle').textContent = p ? 'Edit Product' : 'Add Product';
+  document.getElementById('pId').value = p ? p.id : '';
+  document.getElementById('pName').value = p ? p.name : '';
+  document.getElementById('pCategory').value = p ? p.category : 'Gowns';
+  document.getElementById('pStock').value = p ? p.stock : 20;
+  document.getElementById('pPrice').value = p ? p.price : '';
+  document.getElementById('pMrp').value = p ? p.mrp : '';
+  document.getElementById('pDesc').value = p ? (p.description||'') : '';
+  document.getElementById('pActive').value = p ? String(p.active) : '1';
+  document.getElementById('pImage').value = '';
+  document.getElementById('productModalBg').classList.add('show');
+}
+function closeProductModal(){ document.getElementById('productModalBg').classList.remove('show'); }
+
+async function saveProduct(){
+  const id = document.getElementById('pId').value;
+  const fd = new FormData();
+  fd.append('name', document.getElementById('pName').value.trim());
+  fd.append('category', document.getElementById('pCategory').value);
+  fd.append('price', document.getElementById('pPrice').value);
+  fd.append('mrp', document.getElementById('pMrp').value);
+  fd.append('stock', document.getElementById('pStock').value);
+  fd.append('description', document.getElementById('pDesc').value);
+  fd.append('active', document.getElementById('pActive').value);
+  const file = document.getElementById('pImage').files[0];
+  if(file) fd.append('image', file);
+
+  const msg = document.getElementById('productMsg');
+  try{
+    const res = await fetch(id ? `/api/products/${id}` : '/api/products', {
+      method: id ? 'PUT' : 'POST',
+      headers: { Authorization: 'Bearer ' + TOKEN },
+      body: fd
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error);
+    closeProductModal();
+    loadProducts(); loadOverview();
+  }catch(e){
+    msg.className = 'msg-box error'; msg.textContent = e.message;
+  }
+}
+
+async function deleteProduct(id){
+  if(!confirm('Delete this product? This cannot be undone.')) return;
+  await fetch(`/api/products/${id}`, { method:'DELETE', headers: authHeaders(false) });
+  loadProducts(); loadOverview();
+}
+
+async function changePassword(){
+  const msg = document.getElementById('pwMsg');
+  const currentPassword = document.getElementById('curPass').value;
+  const newPassword = document.getElementById('newPass').value;
+  try{
+    const res = await fetch('/api/auth/change-password', { method:'POST', headers: authHeaders(), body: JSON.stringify({currentPassword, newPassword}) });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error);
+    msg.className='msg-box success'; msg.textContent='Password updated successfully.';
+    document.getElementById('curPass').value=''; document.getElementById('newPass').value='';
+  }catch(e){
+    msg.className='msg-box error'; msg.textContent=e.message;
+  }
+}
+
+document.getElementById('loginPass').addEventListener('keydown', e=>{ if(e.key==='Enter') login(); });
+</script>
+</body>
+</html>
